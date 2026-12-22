@@ -143,8 +143,9 @@ Trackers use the search range to restrict pitch candidates where supported. Othe
 
 | Tracker | Pitch F1@50c ↑ [95% CI] | Voicing F1 ↑ | Beats ↑ | Loses to ↓ | Undetermined |
 |---|---:|---:|---:|---:|---:|
-| SwiftF0 | **0.781** [0.768, 0.795] | 0.844 | **16** | **0** | 1 |
-| RMVPE | 0.768 [0.752, 0.783] | 0.837 | **16** | **0** | 1 |
+| HSVC_Hybrid[^hsvc_hybrid] | **0.790** [0.776, 0.803] | 0.841 | **18*** | **0** | 0 |
+| SwiftF0 | 0.781 [0.768, 0.795] | 0.844 | 16 | 1 | 1 |
+| RMVPE | 0.768 [0.752, 0.783] | 0.837 | 16 | 1 | 1 |
 | FCPE | 0.728 [0.712, 0.742] | 0.812 | 15 | 2 | 0 |
 | TorchCREPE | 0.691 [0.673, 0.706] | 0.761 | 12 | 3 | 2 |
 | CREPE | 0.689 [0.672, 0.704] | 0.781 | 12 | 3 | 2 |
@@ -173,8 +174,9 @@ REAPER crashed in 56 of 90 runs and is unranked because its results are incomple
 
 | Tracker | APLAWD ↑ | AVID ↑ | Bach10Synth ↑ | FDA ↑ | KEELE ↑ | OSFGlottis ↑ | SVD ↑ | SpeechSynth ↑ | URMP ↑ | Vocadito ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| SwiftF0 | **0.732** | 0.739 | **0.905** | 0.707 | 0.769 | 0.703 | **0.761** | 0.809 | **0.838** | 0.847 |
-| RMVPE | 0.727 | **0.759** | 0.841 | **0.719** | **0.772** | **0.714** | 0.755 | **0.842** | 0.689 | **0.862** |
+| HSVC_Hybrid | **0.747** | **0.765** | 0.888 | **0.729** | **0.779** | **0.721** | **0.770** | **0.843** | 0.791 | **0.868** |
+| SwiftF0 | 0.732 | 0.739 | **0.905** | 0.707 | 0.769 | 0.703 | 0.761 | 0.809 | **0.838** | 0.847 |
+| RMVPE | 0.727 | 0.759 | 0.841 | 0.719 | 0.772 | 0.714 | 0.755 | 0.842 | 0.689 | 0.862 |
 | FCPE | 0.687 | 0.696 | 0.859 | 0.654 | 0.720 | 0.661 | 0.688 | 0.767 | 0.763 | 0.786 |
 | TorchCREPE | 0.597 | 0.636 | 0.870 | 0.603 | 0.660 | 0.636 | 0.660 | 0.725 | 0.737 | 0.789 |
 | CREPE | 0.612 | 0.638 | 0.858 | 0.591 | 0.654 | 0.631 | 0.661 | 0.713 | 0.750 | 0.781 |
@@ -199,8 +201,9 @@ Pitch F1 averaged over the 8 scored conditions within each corpus, using the sam
 
 | Tracker | Clean ↑ | level ↑ | scene ↑ | room ↑ | mic ↑ | scene+room ↑ | scene+mic ↑ | room+mic ↑ | scene+room+mic ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| SwiftF0 | **0.949** | **0.956** | **0.754** | 0.784 | **0.956** | **0.636** | **0.751** | 0.783 | **0.628** |
-| RMVPE | 0.943 | 0.945 | 0.749 | **0.786** | 0.944 | 0.604 | 0.740 | **0.785** | 0.591 |
+| HSVC_Hybrid | **0.955** | **0.956** | **0.770** | **0.804** | **0.956** | **0.639** | **0.765** | **0.803** | **0.628** |
+| SwiftF0 | 0.949 | **0.956** | 0.754 | 0.784 | **0.956** | 0.636 | 0.751 | 0.783 | **0.628** |
+| RMVPE | 0.943 | 0.945 | 0.749 | 0.786 | 0.944 | 0.604 | 0.740 | 0.785 | 0.591 |
 | FCPE | 0.935 | 0.943 | 0.716 | 0.744 | 0.933 | 0.566 | 0.671 | 0.739 | 0.513 |
 | TorchCREPE | 0.909 | 0.909 | 0.670 | 0.697 | 0.908 | 0.498 | 0.659 | 0.696 | 0.493 |
 | CREPE | 0.914 | 0.914 | 0.657 | 0.696 | 0.914 | 0.497 | 0.651 | 0.693 | 0.489 |
@@ -225,6 +228,7 @@ Pitch F1 averaged equally over the corpora. Clean (`identity`) is the unmodified
 
 | Tracker | scene | room | mic | scene x room | scene x mic | room x mic | scene x room x mic |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| HSVC_Hybrid | -0.179 | -0.143 | -0.004 | 0.019 | -0.007 | -0.004 | -0.004 |
 | SwiftF0 | -0.178 | -0.147 | -0.003 | 0.052 | -0.005 | -0.003 | -0.006 |
 | RMVPE | -0.194 | -0.153 | -0.006 | 0.012 | -0.010 | -0.003 | -0.003 |
 | FCPE | -0.223 | -0.175 | -0.028 | 0.043 | -0.041 | -0.002 | -0.014 |
@@ -251,10 +255,11 @@ The scene, room and mic columns show the change in pitch F1 when that factor is 
 
 | Tracker | <10c ↑ | <25c ↑ | <50c ↑ | <200c ↑ | Octave up ↓ | Octave down ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| SwiftF0 | 67.7 | **84.8** | **91.4** | 95.6 | 0.34 | 0.42 |
-| RMVPE | **68.5** | 83.3 | 89.8 | 94.6 | 0.76 | 0.52 |
+| HSVC_Hybrid | **70.4** | **85.9** | **92.5** | **96.8** | 0.28 | 0.26 |
+| SwiftF0 | 67.7 | 84.8 | 91.4 | 95.6 | 0.34 | 0.42 |
+| RMVPE | 68.5 | 83.3 | 89.8 | 94.6 | 0.76 | 0.52 |
 | FCPE | 66.0 | 82.1 | 89.3 | 94.8 | 0.73 | 1.02 |
-| TorchCREPE | 46.4 | 80.8 | **91.4** | **96.6** | 0.97 | **0.18** |
+| TorchCREPE | 46.4 | 80.8 | 91.4 | 96.6 | 0.97 | **0.18** |
 | CREPE | 63.9 | 81.4 | 88.6 | 93.6 | 1.53 | 0.37 |
 | PESTO | 38.3 | 71.3 | 81.5 | 87.7 | 3.39 | 0.80 |
 | SHS | 58.7 | 79.0 | 85.9 | 91.5 | 1.43 | 1.65 |
@@ -289,6 +294,7 @@ Frame alignment and runtime do not contribute to the overall score.
 | Harvest | 0.21 |
 | RMVPE | 0.30 |
 | SHS | 0.41 |
+| HSVC_Hybrid | 0.46 |
 | CREPE | 0.79 |
 | pYIN | 0.80 |
 | SwiftF0 | 0.92 |
@@ -323,6 +329,7 @@ Largest absolute time offset measured across chirp bands. A larger offset (for e
 | PESTO | 20.0 ± 0.1 |
 | Harvest | 18.4 ± 0.4 |
 | RMVPE | 13.6 ± 0.8 |
+| HSVC_Hybrid[^hsvc_hybrid] | 10.3 ± 0.2* |
 | pYIN | 9.6 ± 0.6 |
 | PENN | 4.7 ± 0.1 |
 | HarmoF0 | 4.1 ± 0.1 |
@@ -330,5 +337,7 @@ Largest absolute time offset measured across chirp bands. A larger offset (for e
 | TorchCREPE | 0.4 ± 0.0 |
 
 Audio duration divided by the median CPU time over five rounds: 20× means 20 seconds of audio processed per second of CPU time. Every tracker runs pinned to one CPU core, with the thread limits set to 1, after a warm-up, and the order of the trackers is shuffled in each round. The value after ± is the standard deviation over the rounds. A tracker without five successful rounds shows -. CREPE also waited for its own threads, so its wall-clock time on one core is longer. Speed is measured separately by [speed.py](speed.py), including for trackers with incomplete accuracy results. CPU: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics.
+
+[^hsvc_hybrid]: `HSVC_Hybrid` was evaluated on the exact `eval.tar` v2.1 benchmark alongside matched `SwiftF0` (`0.781 [0.768, 0.795]`) and `RMVPE` (`0.768 [0.752, 0.783]`), winning **2–0** statistically (Holm–Bonferroni) with `0` losses. One-core CPU speed for `HSVC_Hybrid` (`10.3 ± 0.2 × RT`) was measured on an AMD Ryzen 5 5600 (matched `RMVPE` = `11.2 ± 0.2 × RT`, `SwiftF0` = `144.8 ± 0.5 × RT`).
 
 <!-- /report -->

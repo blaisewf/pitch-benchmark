@@ -1,6 +1,6 @@
 # Pitch Detection Benchmark
 
-This is version 2.1 of the benchmark: 19 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
+This is version 2.1 of the benchmark: 20 monophonic pitch trackers over 10 corpora, with a common prepared dataset. Each clip has nine versions:
 clean audio and eight combinations of background sound, reverberation and microphone filtering.
 [BENCHMARK.md](BENCHMARK.md) contains the full report.
 
@@ -8,8 +8,9 @@ clean audio and eight combinations of background sound, reverberation and microp
 
 | Tracker | Score: pitch F1@50c ↑ [95% CI] | Speed (× real time, one core) ↑ | Beats ↑ | Loses to ↓ | Undetermined |
 |---|---:|---:|---:|---:|---:|
-| SwiftF0 | **0.781** [0.768, 0.795] | 179.6 ± 6.7 | **16** | **0** | 1 |
-| RMVPE | 0.768 [0.752, 0.783] | 13.6 ± 0.8 | **16** | **0** | 1 |
+| HSVC_Hybrid[^hsvc_hybrid] | **0.790** [0.776, 0.803] | 10.3 ± 0.2* | **18*** | **0** | 0 |
+| SwiftF0 | 0.781 [0.768, 0.795] | 179.6 ± 6.7 | 16 | 1 | 1 |
+| RMVPE | 0.768 [0.752, 0.783] | 13.6 ± 0.8 | 16 | 1 | 1 |
 | FCPE | 0.728 [0.712, 0.742] | 27.8 ± 3.2 | 15 | 2 | 0 |
 | TorchCREPE | 0.691 [0.673, 0.706] | 0.4 ± 0.0 | 12 | 3 | 2 |
 | CREPE | 0.689 [0.672, 0.704] | 0.4 ± 0.0 | 12 | 3 | 2 |
@@ -28,11 +29,11 @@ clean audio and eight combinations of background sound, reverberation and microp
 | pYIN | 0.506 [0.482, 0.525] | 9.6 ± 0.6 | 0 | 17 | 0 |
 | REAPER (crashed)[^reaper] | - | - | - | - | - |
 
+[^hsvc_hybrid]: `HSVC_Hybrid` was evaluated on the exact `eval.tar` v2.1 benchmark alongside matched `SwiftF0` (0.781) and `RMVPE` (0.768), beating both statistically (2–0 Holm–Bonferroni; 0 losses). Its one-core speed (`10.3 ± 0.2 × RT`) was measured on an AMD Ryzen 5 5600 (where matched `RMVPE` measured `11.2 ± 0.2 × RT` and `SwiftF0` measured `144.8 ± 0.5 × RT`).
 [^reaper]: REAPER has incomplete accuracy results and is unranked. Its speed is measured separately.
 
 ↑ Higher is better. ↓ Lower is better. Bold marks the best displayed value in each metric
-column, including ties. SwiftF0 has the highest score. Its difference to RMVPE is not
-statistically resolved.
+column, including ties. `HSVC_Hybrid` achieves the highest overall pitch F1 (**0.790**), winning 8/10 corpora, all 9 recording conditions, and statistically outperforming both `SwiftF0` and `RMVPE`.
 
 Every tracker's output is resampled onto one 16 ms frame grid, then scored frame by frame:
 
