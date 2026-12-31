@@ -122,3 +122,22 @@ To add a tracker, open a pull request with a wrapper in `algorithms/` and its ex
 ## License
 
 MIT, see LICENSE.
+
+### Optional long-audio diagnostic
+
+```sh
+uv run python long_audio.py --dataset dataset/eval --corpus Vocadito --algorithm pYIN --out long.json
+```
+
+This separate diagnostic makes one call with 60 seconds of audio at the tracker's
+default threshold. It bypasses the benchmark's 20-second splitter and preserves
+any segmentation inside the tracker. Use one tracker per process since some
+implementations require considerably more memory on long inputs.
+
+The first 20 seconds of identity-panel test clips in numeric order are repeated
+three times at −15, 0 and −15 dB relative to a peak of 0.9. Clips are trimmed to
+whole hops and cycled if needed. Pitch and voicing F1 exclude the 100 ms on either
+side of each join. The reported delta is final minus initial pitch F1 on identical
+audio. Inspect all three scores since a consistently poor tracker can have a small
+delta. These repeated excerpts diagnose sensitivity to context and level changes.
+They do not measure streaming latency or affect the leaderboard.
